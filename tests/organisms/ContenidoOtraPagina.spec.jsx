@@ -17,9 +17,9 @@ describe("ContenidoOtraPagina", () => {
 
   it("configura el video original con título accesible y pantalla completa", () => {
     render(<ContenidoOtraPagina />);
-    const video = screen.getByTitle("Video de YouTube Shorts");
+    const video = screen.getByTitle("Video de YouTube");
     expect(video.getAttribute("src")).toBe(
-      "https://www.youtube.com/embed/ptWOsBkLj_E",
+      "https://www.youtube.com/embed/2i8Ts8daJSY",
     );
     expect(video.hasAttribute("allowfullscreen")).toBeTrue();
   });

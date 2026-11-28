@@ -32,6 +32,7 @@ export default defineConfig(({ mode }) => {
           "tienda",
           "cuenta",
           "carrito",
+          "finalizar",
           "admin",
           "info",
         ].map((x) => x + ".html"),

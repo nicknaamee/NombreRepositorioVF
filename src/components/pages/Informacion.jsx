@@ -16,7 +16,7 @@ const notas = [
     imagen: "https://media1.tenor.com/m/YB3M7ApTeMkAAAAd/skeleton-dance.gif",
     resumen: "Sigue bailando.",
     detalle:
-      "El esqueleto recibe a quienes entran a Inicio. Mientras revisas una caja o una hoja en la tienda, él sigue con lo suyo. Puedes volver a verlo en la portada.",
+      "El esqueleto recibe a quienes entran a Inicio. Mientras revisas los productos de la tienda, él sigue con lo suyo. Puedes volver a verlo en la portada.",
   },
 ];
 export default function Informacion() {

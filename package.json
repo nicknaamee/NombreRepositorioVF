@@ -19,7 +19,8 @@
   "dependencies": {
     "bulma": "1.0.2",
     "react": "19.1.1",
-    "react-dom": "19.1.1"
+    "react-dom": "19.1.1",
+    "axios": "^1.13.2"
   },
   "devDependencies": {
     "@testing-library/dom": "10.4.1",

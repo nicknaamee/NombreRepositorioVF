@@ -116,14 +116,14 @@ test("administrador crea vendedor; vendedor consulta pero no modifica", async ()
     (
       await post(
         "comprar",
-        { lineas: [{ codigo: "OBJ01", cantidad: 1 }] },
+        { lineas: [{ codigo: "MEM02", cantidad: 1 }] },
         seller,
       )
     ).status,
     403,
   );
   assert.equal(
-    (await post("borrarProducto", { codigo: "OBJ01" }, seller)).status,
+    (await post("borrarProducto", { codigo: "MEM02" }, seller)).status,
     403,
   );
 });
@@ -158,27 +158,27 @@ test("valida stock entero, precio decimal, edición, duplicados y borrado", asyn
 });
 test("checkout exige sesión; no descuenta parcialmente si falta stock", async () => {
   const lineas = [
-    { codigo: "OBJ01", cantidad: 1 },
+    { codigo: "MEM02", cantidad: 1 },
     { codigo: "FOC01", cantidad: 999 },
   ];
   assert.equal((await post("comprar", { lineas })).status, 401);
   assert.equal((await post("comprar", { lineas }, client)).status, 409);
   assert.equal(
-    (await post("catalogo")).body.find((p) => p.codigo === "OBJ01").stock,
-    8,
+    (await post("catalogo")).body.find((p) => p.codigo === "MEM02").stock,
+    10,
   );
 });
 test("pedido confirmado calcula total en servidor y queda visible al vendedor", async () => {
   const r = await post(
     "comprar",
-    { lineas: [{ codigo: "OBJ01", cantidad: 2, precio: 0 }], total: 0 },
+    { lineas: [{ codigo: "MEM02", cantidad: 2, precio: 0 }], total: 0 },
     client,
   );
   assert.equal(r.status, 200);
   assert.equal(r.body.total, 1000);
   assert.equal(
-    (await post("catalogo")).body.find((p) => p.codigo === "OBJ01").stock,
-    6,
+    (await post("catalogo")).body.find((p) => p.codigo === "MEM02").stock,
+    8,
   );
   assert.equal((await post("ordenes", {}, seller)).body[0].id, r.body.id);
 });

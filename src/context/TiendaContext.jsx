@@ -16,12 +16,18 @@ export function ProveedorTienda({ children }) {
     [error, setError] = useState(""),
     [lineas, setLineas] = useState(leerCarrito);
   async function recargar() {
+    setCargando(true);
     try {
       const [productos, usuario] = await Promise.all([
         tiendaAPI.pedir("catalogo"),
         tiendaAPI.pedir("sesion"),
       ]);
-      setDatos({ productos, usuario });
+      setDatos({
+        productos: productos
+          .filter(p => !["OBJ01", "PAP01"].includes(p.codigo))
+          .map(p => p.codigo === "MEM03" ? { ...p, nombre: "Kojima" } : p),
+        usuario,
+      });
       setError("");
     } catch (e) {
       setError(e.message);

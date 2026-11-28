@@ -16,7 +16,10 @@ export default function Administracion() {
   const { usuario, cargando, recargar } = useTienda();
   const admin = usuario?.rol === "Administrador",
     staff = admin || usuario?.rol === "Vendedor";
-  const [vista, setVista] = useState("Productos"),
+  const [vista, setVista] = useState(() => {
+    const v = new URLSearchParams(location.search).get("vista");
+    return Object.hasOwn(acciones, v) ? v : "Productos";
+  }),
     [items, setItems] = useState([]),
     [detalle, setDetalle] = useState(null),
     [formulario, setFormulario] = useState(null),
@@ -29,7 +32,8 @@ export default function Administracion() {
     let vivo = true;
     setItems([]);
     setError("");
-    if (!staff || (!admin && ["Usuarios", "Mensajes"].includes(vista))) return;
+    if (!staff) return;
+    if (!admin && ["Usuarios", "Mensajes"].includes(vista)) { setVista("Productos"); return; }
     setCarga(true);
     tiendaAPI
       .pedir(acciones[vista])
@@ -68,7 +72,7 @@ export default function Administracion() {
   async function guardar(d) {
     await tiendaAPI.pedir(vista === "Productos" ? "producto" : "usuario", {
       ...d,
-      editar: !!formulario?.codigo,
+      editar: !!(formulario?.codigo || formulario?.id),
     });
     await refrescar("Cambios guardados.");
   }

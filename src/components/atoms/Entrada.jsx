@@ -1,8 +1,11 @@
 import React from "react";
-export default function Entrada({ multilinea = false, ...props }) {
+
+export default function Entrada({ multilinea = false, className = "", ...props }) {
+  const clase = `${multilinea ? "textarea" : "input"} ${className}`.trim();
+
   return multilinea ? (
-    <textarea className="textarea" {...props} />
+    <textarea className={clase} {...props} />
   ) : (
-    <input className="input" {...props} />
+    <input className={clase} {...props} />
   );
 }

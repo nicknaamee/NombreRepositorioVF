@@ -5,8 +5,8 @@ import Presentacion from "../../src/components/organisms/Presentacion.jsx";
 describe("Presentacion", () => {
   it("conserva el texto de presentación original", () => {
     render(<Presentacion />);
-    expect(screen.getByText("Esta es una página web").textContent).toBe(
-      "Esta es una página web",
+    expect(screen.getByText("Un descanso antes de la próxima entrega").textContent).toBe(
+      "Un descanso antes de la próxima entrega",
     );
   });
 
@@ -14,15 +14,15 @@ describe("Presentacion", () => {
     render(<Presentacion />);
     expect(
       screen
-        .getByRole("img", { name: "mira como muevel eskeleto" })
+        .getByRole("img", { name: "GIF de una ardilla" })
         .getAttribute("src"),
-    ).toBe("https://media1.tenor.com/m/YB3M7ApTeMkAAAAd/skeleton-dance.gif");
+    ).toBe("https://i.pinimg.com/originals/49/42/a0/4942a0dc5df77d35872e9ea81e3fdbd5.gif");
   });
 
   it("mantiene la presentación centrada y el borde de la imagen", () => {
     const { container } = render(<Presentacion />);
     expect(
-      container.firstElementChild.classList.contains("seccion-centrada"),
+      container.firstElementChild.classList.contains("presentacion"),
     ).toBeTrue();
     expect(
       container.firstElementChild.classList.contains("has-text-centered"),

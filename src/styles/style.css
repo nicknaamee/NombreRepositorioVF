@@ -102,7 +102,7 @@ html:not(.pagina-buzon) body {
 }
 
 .header {
-  background-color: greenyellow;
+  background-color: #a8c3a0;
   color: #ffffff;
   text-align: center;
   padding: 25px;
@@ -166,3 +166,46 @@ html:not(.pagina-buzon) #root {
 .contenedor-buzon {
   max-width: 600px;
 }
+
+/* Colores y distribución de la tienda */
+html:not(.pagina-buzon) {
+  --bulma-primary-h: 139deg;
+  --bulma-primary-s: 25%;
+  --bulma-primary-l: 30%;
+  --bulma-family-primary: Arial, sans-serif;
+}
+html:not(.pagina-buzon), html:not(.pagina-buzon) body { background: #f7f5ef; }
+.header { background: #a8c3a0; border: 0; padding: 1.5rem; }
+.header .title { color: #293c32; margin: 0; }
+.barra-navegacion { max-width: 1100px; width: calc(100% - 2rem); }
+.enlace-menu { color: #293c32; border: 0; }
+.enlace-menu:hover { background: #e4eddf; color: #293c32; }
+.enlace-carrito { background: #293c32; color: white; font-weight: bold; }
+.oferta-semestre { background: #e4eddf; padding: 2rem; }
+.oferta-semestre .title, .oferta-semestre .subtitle { color: #293c32; }
+.imagen-oferta { width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; }
+.foto-producto, .sin-foto { height: 190px; background: #f7f5ef; border-radius: 8px; }
+.ficha { height: 100%; }
+.gif-ardilla { max-height: 200px; max-width: 100%; }
+.linea-carrito { display: flex; align-items: center; gap: 1rem; }
+.foto-carrito { width: 115px; height: 115px; object-fit: contain; background: #f7f5ef; border-radius: 8px; flex-shrink: 0; }
+.sin-foto-carrito { display: grid; place-items: center; }
+.detalle-carrito { flex: 1; min-width: 0; }
+.footer { margin-top: auto; background: #293c32; }
+@media (max-width: 480px) {
+  .foto-carrito { width: 80px; height: 80px; }
+  .oferta-semestre { padding: 1rem; }
+  .oferta-semestre .title { font-size: 1.6rem; }
+}
+
+/* Accesos y perfil */
+.cabecera-tienda { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.accesos-cuenta { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+.acceso-cuenta { display: flex; flex-direction: column; align-items: center; gap: .3rem; color: #293c32; background: transparent; border: 0; cursor: pointer; font-size: .9rem; }
+.acceso-cuenta svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.acceso-cuenta:hover { color: #fff; }
+.perfil-cuenta { width: 100%; max-width: 1100px !important; }
+.resumen-cuenta { height: 100%; border: 1px solid #dce5d8; }
+.resumen-cuenta strong { display: block; margin-top: .7rem; color: #293c32; font-size: 1.15rem; }
+.titulo-perfil { background: #e4eddf; color: #293c32; padding: .8rem; margin-bottom: 1rem; font-weight: bold; }
+@media (max-width: 600px) { .cabecera-tienda { flex-direction: column; } .accesos-cuenta { justify-content: center; gap: .8rem; } }

@@ -19,10 +19,10 @@ describe("Navegacion", () => {
     ).toBe("contacto.html");
   });
 
-  it("ofrece Otra Pagina con la ruta normalizada en minúsculas", () => {
+  it("ofrece Zona segura con la ruta normalizada en minúsculas", () => {
     render(<Navegacion />);
     expect(
-      screen.getByRole("link", { name: "Otra Pagina" }).getAttribute("href"),
+      screen.getByRole("link", { name: "Zona segura" }).getAttribute("href"),
     ).toBe("pag2.html");
     expect(
       screen.getByRole("link", { name: "Tienda" }).getAttribute("href"),

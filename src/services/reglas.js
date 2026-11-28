@@ -113,9 +113,9 @@ export function validar(tipo, d, opciones = {}) {
     if (
       d.imagen &&
       !/^https:\/\/[^\s]+$/i.test(d.imagen) &&
-      d.imagen !== "img/foca.jpeg"
+      !/^img\/[a-z0-9_-]+\.(jpeg|jpg|png|webp|gif)$/i.test(d.imagen)
     )
-      e.imagen = "Usa una dirección https:// o deja el campo vacío.";
+      e.imagen = "Usa una dirección https://, una imagen de img/ o deja el campo vacío.";
   }
   return e;
 }

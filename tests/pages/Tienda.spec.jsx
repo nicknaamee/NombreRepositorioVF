@@ -8,12 +8,12 @@ describe("Tienda", () => {
     montar(<Tienda />);
     expect(
       within(screen.getByRole("main")).getAllByRole("article").length,
-    ).toBe(3);
+    ).toBe(5);
   });
   it("muestra un detalle con descripción", () => {
-    ruta("/tienda.html?producto=OBJ01");
+    ruta("/tienda.html?producto=FOC01");
     montar(<Tienda />);
-    expect(screen.getByText("Una caja para guardar algo.")).toBeTruthy();
+    expect(screen.getByText("La foca sonriente de la página.")).toBeTruthy();
   });
   it("permite volver desde un código inexistente", () => {
     ruta("/tienda.html?producto=no");

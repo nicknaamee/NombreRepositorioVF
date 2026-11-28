@@ -241,10 +241,14 @@ export async function ejecutar(accion, d, token) {
           usuario: u.id,
           lineas,
           total: centavos / 100,
+          pagoSimulado: true,
         };
         db.ordenes.push(orden);
         return out(orden);
       }
+      case "misOrdenes":
+        exigir(u, "Inicia sesión.", 401);
+        return out(db.ordenes.filter(o => o.usuario === u.id).reverse());
       case "ordenes":
         staff();
         return out(db.ordenes.slice().reverse());

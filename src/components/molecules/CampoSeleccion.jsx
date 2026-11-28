@@ -2,24 +2,25 @@ import React from "react";
 import Selector from "../atoms/Selector.jsx";
 
 export default function CampoSeleccion({ id, etiqueta, error = "", ...props }) {
-  const errorId = `${id}-err`;
+  const errorId = `${id}-error`;
+
   return (
     <div className="field">
-      <label className="label" htmlFor={id}>
-        {etiqueta}
-      </label>
+      <label className="label" htmlFor={id}>{etiqueta}</label>
       <div className="control">
         <Selector
           id={id}
           name={id}
           aria-invalid={Boolean(error)}
-          aria-describedby={errorId}
+          aria-describedby={error ? errorId : undefined}
           {...props}
         />
       </div>
-      <p id={errorId} className="help is-danger" aria-live="polite">
-        {error}
-      </p>
+      {error && (
+        <p id={errorId} className="help is-danger" aria-live="polite">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

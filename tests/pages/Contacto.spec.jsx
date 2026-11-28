@@ -10,7 +10,7 @@ describe("Contacto", () => {
         .textContent,
     ).toBe("Contacto");
     expect(screen.getByRole("contentinfo").textContent).toContain(
-      "Pie de página",
+      "Todos los derechos reservados",
     );
   });
 

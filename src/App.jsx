@@ -1,3 +1,4 @@
+import FinalizarCompra from "./components/pages/FinalizarCompra.jsx";
 import Informacion from "./components/pages/Informacion.jsx";
 import Administracion from "./components/pages/Administracion.jsx";
 import Carrito from "./components/pages/Carrito.jsx";
@@ -29,6 +30,7 @@ export default function App() {
   if (ruta === "tienda.html") return <Tienda />;
   if (ruta === "cuenta.html") return <Cuenta />;
   if (ruta === "carrito.html") return <Carrito />;
+  if (ruta === "finalizar.html") return <FinalizarCompra />;
   if (ruta === "admin.html") return <Administracion />;
   if (ruta === "info.html") return <Informacion />;
   if (ruta === "contacto.html") return <Contacto />;

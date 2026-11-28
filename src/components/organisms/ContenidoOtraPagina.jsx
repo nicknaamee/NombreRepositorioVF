@@ -14,8 +14,8 @@ export default function ContenidoOtraPagina() {
         <figure className="image is-16by9 mb-5">
           <iframe
             className="has-ratio"
-            src="https://www.youtube.com/embed/ptWOsBkLj_E"
-            title="Video de YouTube Shorts"
+            src="https://www.youtube.com/embed/2i8Ts8daJSY"
+            title="Video de YouTube"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

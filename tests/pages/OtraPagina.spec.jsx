@@ -13,7 +13,7 @@ describe("OtraPagina", () => {
         .textContent,
     ).toBe("Mira esta otra pagina u.u");
     expect(screen.getByRole("contentinfo").textContent).toContain(
-      "Pie de página",
+      "Todos los derechos reservados",
     );
   });
 
@@ -31,7 +31,7 @@ describe("OtraPagina", () => {
   it("incluye un video y una imagen local sin formularios ajenos", () => {
     const { container } = render(<OtraPagina />);
     expect(
-      within(screen.getByRole("main")).getByTitle("Video de YouTube Shorts")
+      within(screen.getByRole("main")).getByTitle("Video de YouTube")
         .tagName,
     ).toBe("IFRAME");
     expect(

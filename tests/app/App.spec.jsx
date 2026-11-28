@@ -17,13 +17,13 @@ describe("App", () => {
         titulo,
       );
       if (ruta === "pag2.html")
-        expect(screen.getByTitle("Video de YouTube Shorts").tagName).toBe(
+        expect(screen.getByTitle("Video de YouTube").tagName).toBe(
           "IFRAME",
         );
       if (ruta === "index.html")
         expect(
-          screen.getByText("Esta es una página web").textContent,
-        ).toContain("página web");
+          screen.getByText("Un descanso antes de la próxima entrega").textContent,
+        ).toContain("Un descanso antes de la próxima entrega");
       vista.unmount();
     });
   });
@@ -36,8 +36,8 @@ describe("App", () => {
     );
     window.history.replaceState({}, "", "/desconocida.html");
     vista.rerender(<App />);
-    expect(screen.getByText("Esta es una página web").textContent).toContain(
-      "página web",
+    expect(screen.getByText("Un descanso antes de la próxima entrega").textContent).toContain(
+      "Un descanso antes de la próxima entrega",
     );
   });
 

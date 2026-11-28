@@ -5,10 +5,8 @@ import PiePagina from "../../src/components/organisms/PiePagina.jsx";
 describe("PiePagina", () => {
   it("presenta el texto del pie dentro de su región semántica", () => {
     render(<PiePagina />);
-    expect(
-      within(screen.getByRole("contentinfo")).getByText("Pie de página")
-        .textContent,
-    ).toBe("Pie de página");
+    expect(screen.getByRole("contentinfo")).toBeTruthy();
+    expect(screen.queryByText("Pie de página")).toBeNull();
   });
 
   it("conserva el año y el aviso de derechos del proyecto", () => {

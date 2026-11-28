@@ -9,9 +9,9 @@ describe("Inicio", () => {
       "Título",
     );
     expect(
-      within(screen.getByRole("main")).getByText("Esta es una página web")
+      within(screen.getByRole("main")).getByText("Un descanso antes de la próxima entrega")
         .textContent,
-    ).toBe("Esta es una página web");
+    ).toBe("Un descanso antes de la próxima entrega");
   });
 
   it("incluye el formulario de sugerencias dentro del contenido principal", () => {
@@ -25,11 +25,11 @@ describe("Inicio", () => {
     );
   });
 
-  it("ofrece el acceso flotante al buzón correcto", () => {
+  it("ofrece el acceso al buzón al buzón correcto", () => {
     render(<Inicio />);
     const acceso = screen.getByTitle("Ver basurero");
     expect(acceso.tagName).toBe("A");
     expect(acceso.getAttribute("href")).toBe("buzonsugerencias.html");
-    expect(acceso.classList.contains("boton-flotante")).toBeTrue();
+    expect(acceso.classList.contains("button")).toBeTrue();
   });
 });

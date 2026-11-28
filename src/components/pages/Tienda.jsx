@@ -1,10 +1,11 @@
 import React from "react";
+import MensajeEstado from "../atoms/MensajeEstado.jsx";
 import CatalogoProductos from "../organisms/CatalogoProductos.jsx";
 import PlantillaPagina from "../templates/PlantillaPagina.jsx";
 import FichaProducto from "../molecules/FichaProducto.jsx";
 import { useTienda } from "../../context/TiendaContext.jsx";
 export default function Tienda() {
-  const { productos, cargando } = useTienda(),
+  const { productos, cargando, error } = useTienda(),
     codigo = new URLSearchParams(location.search).get("producto");
   const p = productos.find((x) => x.codigo === codigo);
   return (
@@ -14,7 +15,9 @@ export default function Tienda() {
           {codigo ? "Detalle del producto" : "Productos"}
         </h2>
         {cargando ? (
-          <p>Cargando productos…</p>
+          <MensajeEstado>Cargando productos…</MensajeEstado>
+        ) : error ? (
+          <MensajeEstado error>No se pudieron cargar los productos.</MensajeEstado>
         ) : codigo ? (
           <>
             {p ? (
@@ -27,7 +30,7 @@ export default function Tienda() {
         ) : productos.length ? (
           <CatalogoProductos productos={productos} />
         ) : (
-          <p>No hay productos.</p>
+          <MensajeEstado>No hay productos.</MensajeEstado>
         )}
       </main>
     </PlantillaPagina>

@@ -22,9 +22,11 @@ describe("Cuenta", () => {
     fireEvent.submit(v.container.querySelector("form"));
     expect(await screen.findByRole("alert")).toBeTruthy();
   });
-  it("ofrece cerrar sesión al entrar con cuenta", () => {
+  it("muestra el historial y ofrece salir desde el encabezado", async () => {
+    spyOn(tiendaAPI, "pedir").and.resolveTo([]);
     montar(<Cuenta />, { usuario: { nombre: "Ana", rol: "Cliente" } });
-    expect(screen.getByRole("button", { name: "Cerrar sesión" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Salir" })).toBeTruthy();
     expect(screen.queryByText("Abrir administración")).toBeNull();
+    expect(await screen.findByText("Aún no tienes compras realizadas.")).toBeTruthy();
   });
 });
